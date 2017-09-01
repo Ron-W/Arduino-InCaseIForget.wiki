@@ -103,3 +103,16 @@ option enabled in File -> Preferences.
 ```
 This was solved by reinstalling the Arduino IDE.
 ***
+## Print Arduino IDE files
+Printing the code from the Arduino is not very satisfactory. This method gives a better print-out even though it can take some effort in doing so.
+* In the IDE:
+  * Edit > Copy as HTML
+
+* In Notepad++
+  * Paste into a new file
+  * Save as an .html file
+
+* In Web-broswer
+  * Open file
+  * Print as required
+***
