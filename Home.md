@@ -1,0 +1,85 @@
+## Welcome to the Arduino-InCaseIForget wiki!
+***
+### Uploading a series of numbers from an Uno or Due Arduino to Processing and writing them to a file.
+_Note: this will probably work with others as well_
+* Code for the Arduino:
+```C
+int i = 0;
+
+void setup() 
+{
+  //initialize serial communications 
+  Serial.begin(115200);              // 115200 baud rate is for a Due; 9600 is for an Uno
+
+  for (int j = 0 ; j < 6 ; j++)
+  {
+    Serial.println(i);
+    i += 10;
+    delay(1000);
+  }
+}
+
+void loop()
+{
+}
+```
+
+* Code for Processing:
+```Processing
+import processing.serial.*;
+
+//
+// based on the following tutorial
+//
+// https://learn.sparkfun.com/tutorials/connecting-arduino-to-processing/to-processing
+
+Serial myPort;  // Create object from Serial class
+PrintWriter output;  // writes the data to the file
+
+String val;     // Data received from the serial port
+
+void setup()
+{
+  String portName = Serial.list()[0];
+  myPort = new Serial(this, portName, 115200);
+  output = createWriter( "DueData.txt" );
+}
+
+void draw()
+{
+/* RW Note: this draw method repeats the string read in to Processing's console
+  if ( myPort.available() > 0) 
+  {  // If data is available,
+  val = myPort.readStringUntil('\n');         // read it and store it in val
+  } 
+  println(val); //print it out in the console
+*/
+}
+
+
+void serialEvent(Serial myPort)
+{
+  try
+  {
+    val = myPort.readStringUntil('\n'); 
+    if (val!= null)
+    { 
+      val = trim(val);
+      println(val);                      // Prints data to Processing's Console
+      output.println(val);               // Prints the data to 'DueData.txt'
+      if (Integer.parseInt(val) == 50)
+      {
+        output.flush();                  // Writes the remaining data to the file
+        output.close();                  // Closes the file
+        exit();                          // Stops the Processing program
+      }
+    }
+  }
+  catch(RuntimeException e)
+  {
+    e.printStackTrace();
+  }
+}
+```
+The Processing program starts the firmware running in the Arduino.
+***
