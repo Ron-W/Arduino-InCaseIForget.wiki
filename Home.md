@@ -9,7 +9,8 @@ int i = 0;
 void setup() 
 {
   //initialize serial communications 
-  Serial.begin(115200);              // 115200 baud rate is for a Due; 9600 is for an Uno
+  Serial.begin(115200);              // 115200 baud rate is for a Due;
+                                     // 9600 is for an Uno
 
   for (int j = 0 ; j < 6 ; j++)
   {
@@ -82,4 +83,23 @@ void serialEvent(Serial myPort)
 }
 ```
 The Processing program starts the firmware running in the Arduino.
+***
+## Error on loading a program to an Arduino Due
+
+Tried to load a Blinky programme to an Arduino Due, but got the following message:
+```
+Arduino: 1.8.4 (Windows 10), Board: "Arduino Due (Programming Port)"
+
+cc1plus.exe: fatal error: opening output file preproc\ctags_target_for_gcc_minus_e.cpp: Permission denied
+
+compilation terminated.
+
+exit status 1
+Error compiling for board Arduino Due (Programming Port).
+
+This report would have more information with
+"Show verbose output during compilation"
+option enabled in File -> Preferences.
+```
+This was solved by reinstalling the Arduino IDE.
 ***
