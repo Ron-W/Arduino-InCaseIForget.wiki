@@ -116,3 +116,16 @@ Printing the code from the Arduino is not very satisfactory. This method gives a
   * Open file
   * Print as required
 ***
+## 'expected primary-expression before' examples
+The following error message:
+```
+TestFFR_to_FPGAsplit:154: error: expected primary-expression before 'iniValFPGA'
+
+   test3a_pass = test3a_testIDsetForCAN_id(uint8_t iniValFPGA, uint8_t iniValCAN);
+
+                                                   ^
+```
+...was a result of leaving in the 'uint8_t':
+```C
+  test3a_pass = test3a_testIDsetForCAN_id(uint8_t iniValFPGA, uint8_t iniValCAN);
+```
