@@ -1,7 +1,7 @@
 ## Welcome to the Arduino-InCaseIForget wiki!
 ***
 ### Uploading a series of numbers from an Uno or Due Arduino to Processing and writing them to a file.
-_Note: this will probably work with others as well_
+_Note: this will probably work with other Arduinos as well_
 * Code for the Arduino:
 ```C
 int i = 0;
@@ -129,3 +129,25 @@ TestFFR_to_FPGAsplit:154: error: expected primary-expression before 'iniValFPGA'
 ```C
   test3a_pass = test3a_testIDsetForCAN_id(uint8_t iniValFPGA, uint8_t iniValCAN);
 ```
+***
+## Difficulties with using the USB with the Arduino IDE
+
+The following message was displayed in the Arduino IDE's console:
+```
+processing.app.debug.RunnerException
+	at cc.arduino.packages.uploaders.SerialUploader.uploadUsingPreferences(SerialUploader.java:160)
+	at cc.arduino.UploaderUtils.upload(UploaderUtils.java:78)
+	at processing.app.SketchController.upload(SketchController.java:713)
+	at processing.app.SketchController.exportApplet(SketchController.java:686)
+	at processing.app.Editor$DefaultExportHandler.run(Editor.java:2135)
+	at java.lang.Thread.run(Thread.java:745)
+Caused by: processing.app.SerialException: Error touching serial port 'COM10'.
+	at processing.app.Serial.touchForCDCReset(Serial.java:99)
+	at cc.arduino.packages.uploaders.SerialUploader.uploadUsingPreferences(SerialUploader.java:144)
+	... 5 more
+Caused by: jssc.SerialPortException: Port name - COM10; Method name - openPort(); Exception type - Port busy.
+	at jssc.SerialPort.openPort(SerialPort.java:164)
+	at processing.app.Serial.touchForCDCReset(Serial.java:93)
+	... 6 more
+```
+This occurred due to the Arduino's Serial Monitor already being open in another instance of the Arduino's IDE. Closing the Serial monitor and re-uploading the sketch overcame this issue.
